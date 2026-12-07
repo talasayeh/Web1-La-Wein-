@@ -1,18 +1,17 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
-// تالا
 import Home from './pages/tala/Home'
 import FindAPlace from './pages/tala/FindAPlace'
 import Results from './pages/tala/Results'
-// يارا
+
 import PlaceDetails from './pages/yara/PlaceDetails'
 import Explore from './pages/yara/Explore'
 import Cafes from './pages/yara/Cafes'
-// سدين
+
 import About from './pages/sadeen/About'
 import HistoricalSites from './pages/sadeen/HistoricalSites'
 import StudyAreas from './pages/sadeen/StudyAreas'
-// حلا
+
 import NatureSpots from './pages/hala/NatureSpots'
 import Restaurants from './pages/hala/Restaurants'
 import SavedPlaces from './pages/hala/SavedPlaces'
