@@ -246,7 +246,7 @@ const ring =
 
 /* ---------- Small pieces ---------- */
 
-function PlaceImage({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
+  function PlaceImage({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
   const [failed, setFailed] = useState(false)
 
   if (failed) {
@@ -280,7 +280,7 @@ function Label({ children }: { children: string }) {
 
 /* ---------- Page ---------- */
 
-export default function PlaceDetails() {
+ function PlaceDetails() {
   const { id } = useParams<{ id: string }>()
   const place = PLACES.find((p) => p.id === id) ?? PLACES[0]
   // key resets the saved / copied state when the user opens another place
@@ -549,3 +549,4 @@ function PlaceDetailsView({ place }: { place: Place }) {
     </main>
   )
 }
+export default PlaceDetails;

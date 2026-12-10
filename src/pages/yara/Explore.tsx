@@ -153,7 +153,7 @@ function PlaceImage({ src, alt, className = '' }: { src: string; alt: string; cl
 
 /* ---------- Page ---------- */
 
-export default function Explore() {
+ function Explore() {
   const [sort, setSort] = useState<Sort>('popular')
   const [saved, setSaved] = useState<string[]>([])
   const [visible, setVisible] = useState(8)
@@ -342,3 +342,4 @@ export default function Explore() {
     </main>
   )
 }
+export default Explore;

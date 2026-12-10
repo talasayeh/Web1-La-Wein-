@@ -256,7 +256,7 @@ const ring =
 
 const closingTime = (hours: string) => hours.split('–')[1]?.trim()
 
-export default function Cafes() {
+ function Cafes() {
   const [filter, setFilter] = useState<Filter>('all')
   const visible = filter === 'all' ? CAFES : CAFES.filter((p) => p.tags.includes(filter))
   const courtyardCount = CAFES.filter((p) => p.tags.includes('courtyard')).length
@@ -448,3 +448,4 @@ export default function Cafes() {
     </main>
   )
 }
+export default Cafes;
