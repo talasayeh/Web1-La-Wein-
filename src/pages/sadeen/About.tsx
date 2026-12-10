@@ -1,7 +1,5 @@
 
 
-// AboutPage.tsx — React + TypeScript + Tailwind
-// ضعي الصور في مجلد public/images أو غيّري المسارات هنا
 const IMAGES = {
   hero: "/images/nablus-old-city.jpg",
   heritage: "/images/heritage.jpg",
@@ -19,7 +17,7 @@ interface Step {
   icon: string;
 }
 
-const NAV_LINKS: string[] = ["Find a place", "Explore", "Saved", "About"];
+
 
 const PRINCIPLES: Principle[] = [
   {
@@ -60,33 +58,14 @@ const STEPS: Step[] = [
 const card = "rounded-2xl bg-white shadow-sm";
 const small = "text-xs font-semibold text-[#7b4a68]";
 
-function Navbar() {
-  return (
-    <header className="sticky top-0 z-10 bg-[#fdf6f9]/90 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <span className="font-bold text-[#5b2347]">La Wein?</span>
-        <ul className="order-last flex w-full justify-center gap-6 text-sm md:order-none md:w-auto">
-          {NAV_LINKS.map((link) => (
-            <li key={link}>
-              <a href="#" className="hover:text-[#7b3b66]">{link}</a>
-            </li>
-          ))}
-        </ul>
-        <button className="rounded-full bg-[#7b4a68] px-4 py-2 text-sm text-white hover:bg-[#5b2347]">
-          Find my place
-        </button>
-      </nav>
-    </header>
-  );
-}
 
  function AboutPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#fdf6f9] to-[#fbe4ef] text-[#3d2a36]">
-      <Navbar />
+   
 
       <main className="mx-auto max-w-6xl space-y-10 px-4 py-8">
-        {/* العنوان */}
+        
         <section className="text-center">
           <h1 className="text-4xl font-bold text-[#5b2347] md:text-5xl">About La Wein?</h1>
           <p className="mx-auto mt-3 max-w-md text-sm">
@@ -94,16 +73,14 @@ function Navbar() {
           </p>
         </section>
 
-        {/* الصورة الرئيسية */}
         <section className="relative overflow-hidden rounded-2xl">
-          <img src={IMAGES.hero} alt="Old City of Nablus" className="h-64 w-full object-cover md:h-[420px]" />
-          <div className="absolute bottom-3 left-3 flex flex-wrap gap-2 text-xs">
+          <img  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnmEQV_TIlTP2RTY9DJs_FHKoPW8Ns5NhgapqY74Orm5ygK61x2WrLHWZfJ_PMs1mtPVaw9YCXoL0-dEvoUwt2wwq7sIDjE9SM9PSETeGTqOR3EPeBWkYfDKNQuVjsO_HvPwtql_sPNW4uTVE4Wh1oG7DRdcf4zBQHJKQyb8SbQyQ2sogTvjjyqCwh8auzy0XsnKQpstoVNCz4EcQzEayvbLFWRWSWWXLZeO1LBMw" alt="Old City heritage" className="h-56 w-full rounded-xl object-cover" />
             <span className="rounded-full bg-white/90 px-3 py-1">Bab Al-Saha • Old City Clocktower</span>
             <span className="rounded-full bg-green-100 px-3 py-1 text-green-800">Living Heritage</span>
-          </div>
+          
         </section>
 
-        {/* القصة والمبادئ */}
+       
         <section className={`${card} grid gap-8 p-6 md:grid-cols-[3fr_2fr]`}>
           <div className="space-y-4 text-sm leading-relaxed">
             <p className={small}>Our origin & mission</p>
@@ -149,17 +126,14 @@ function Navbar() {
           </div>
         </section>
 
-        {/* طريقة العمل */}
+       
         <section>
           <div className="mb-4 flex flex-col justify-between gap-2 md:flex-row md:items-end">
             <div>
-              <p className={small}>Simple by design</p>
+            
               <h2 className="text-3xl font-bold text-[#5b2347]">How La Wein? Works</h2>
             </div>
-            <p className="max-w-sm text-sm">
-              Three gentle prompts guide you straight to the right spot, bypassing the friction of
-              modern discovery apps.
-            </p>
+    
           </div>
 
           <div className="grid gap-4 md:grid-cols-3">
@@ -181,13 +155,13 @@ function Navbar() {
           </div>
         </section>
 
-        {/* مبادرة الحفاظ على البلدة القديمة */}
+     
         <section className={`${card} grid gap-6 p-5 md:grid-cols-2`}>
-          <img src={IMAGES.heritage} alt="Old City heritage" className="h-56 w-full rounded-xl object-cover" />
+          <img  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp0maiazEgzFGIWXzbRRAeaqk6xdsknxeFcG4t7k6MxYBwu0s-cCMqLsmRKrRJHB2R0Fxgkz7ZNCGHnTZjZzqFZknI3eelHB8y0W-Njq65_2Pgyguv7g-xhGgourb4Sx4DjScrmLXu2DRUAO6VH-pRoUHPLGwXroVOk1lC9X08pvocJ2QnDgToX4FmhjVrQIjtgsLEonBztMnR1zFey4FEu9hiMWF4IYZhWld6IGE"/>
           <div>
             <p className={small}>Community first: Non-Profit Heritage Preservation</p>
             <h2 className="mt-2 text-2xl font-bold text-[#5b2347]">Old City Preservation Initiative</h2>
-            {/* النص الأصلي مخفي بالصورة، استبدليه بنصكم */}
+          
             <p className="mt-3 text-sm leading-relaxed">
               Supporting generational family workshops and keeping their doors welcoming for
               generations to come.
