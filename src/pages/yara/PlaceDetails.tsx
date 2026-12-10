@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
-/* ---------- Types & sample data (replace with your real data) ---------- */
+/* ---------- Types & sample data ---------- */
 
 interface Place {
   id: string
