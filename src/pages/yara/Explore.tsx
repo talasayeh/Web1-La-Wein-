@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
-/* ---------- Data (sample: replace the image links) ---------- */
 
 interface Spot {
-  id: string // must match an id in PlaceDetails.tsx so the card opens the right page
+  id: string 
   name: string
   badge: string
   category: string
@@ -123,7 +122,7 @@ type Sort = 'popular' | 'rating' | 'budget'
 const ring =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6a2c5f]'
 
-/* ---------- Image with fallback ---------- */
+
 
 function PlaceImage({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
   const [failed, setFailed] = useState(false)
@@ -161,7 +160,7 @@ function PlaceImage({ src, alt, className = '' }: { src: string; alt: string; cl
   const sorted = [...SPOTS].sort((a, b) => {
     if (sort === 'rating') return b.rating - a.rating
     if (sort === 'budget') return a.priceTier - b.priceTier
-    return 0 // popular = the order of the list above
+    return 0 
   })
   const shown = sorted.slice(0, visible)
 
