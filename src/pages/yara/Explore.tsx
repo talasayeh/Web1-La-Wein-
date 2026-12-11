@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
-/* ---------- Data (sample: replace the image links) ---------- */
+
 
 interface Spot {
-  id: string // must match an id in PlaceDetails.tsx so the card opens the right page
+  id: string 
   name: string
   badge: string
   category: string
@@ -149,7 +149,7 @@ function PlaceImage({ src, alt, className = '' }: { src: string; alt: string; cl
   )
 }
 
-/* ---------- Page ---------- */
+
 
  function Explore() {
   const [visible, setVisible] = useState(8)
