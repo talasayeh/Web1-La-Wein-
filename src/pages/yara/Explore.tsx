@@ -151,7 +151,7 @@ function PlaceImage({ src, alt, className = '' }: { src: string; alt: string; cl
 
 /* ---------- Page ---------- */
 
-export default function Explore() {
+ function Explore() {
   const [visible, setVisible] = useState(8)
 
   const sorted = SPOTS
@@ -278,3 +278,4 @@ export default function Explore() {
     </main>
   )
 }
+export default Explore;
