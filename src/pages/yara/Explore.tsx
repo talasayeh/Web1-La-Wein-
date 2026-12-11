@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
+/* ---------- Data (sample: replace the image links) ---------- */
 
 interface Spot {
-  id: string 
+  id: string // must match an id in PlaceDetails.tsx so the card opens the right page
   name: string
   badge: string
   category: string
@@ -106,7 +107,6 @@ const SPOTS: Spot[] = [
 ]
 
 const HERO_IMAGE = 'https://lh3.googleusercontent.com/aida-public/AB6AXuD1RwNZYE7mMEnZB5yaNbzibNl7-HpSwRUO870xKR5LofEoT6J84IHBE5dRR1Hdl0uNEZR3JVblqUgPQNyGVjNYSN6FLDeptd5IlJudW8H3Qffsqhx7-Q4nNQ_MhRsoDmSw6aqwABuTR3izSNUqLVpzWFRxyYZDqYjOTuubEb-EjJFqbfr_nlLtYqR5zQi8OQmm_MhxEpRszzCdwnHNUSL1p7fjcgd3Zzae3eFA0gk'
-const PRICE_LABELS = ['Budget-friendly', 'Medium', 'Premium'] as const
 
 const TABS = [
   { label: 'All', to: '/explore' },
@@ -117,12 +117,11 @@ const TABS = [
   { label: 'Study areas', to: '/study-areas' },
 ]
 
-type Sort = 'popular' | 'rating' | 'budget'
 
 const ring =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6a2c5f]'
 
-
+/* ---------- Image with fallback ---------- */
 
 function PlaceImage({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
   const [failed, setFailed] = useState(false)
@@ -152,20 +151,12 @@ function PlaceImage({ src, alt, className = '' }: { src: string; alt: string; cl
 
 /* ---------- Page ---------- */
 
- function Explore() {
-  const [sort, setSort] = useState<Sort>('popular')
-  const [saved, setSaved] = useState<string[]>([])
+export default function Explore() {
   const [visible, setVisible] = useState(8)
 
-  const sorted = [...SPOTS].sort((a, b) => {
-    if (sort === 'rating') return b.rating - a.rating
-    if (sort === 'budget') return a.priceTier - b.priceTier
-    return 0 
-  })
+  const sorted = SPOTS
   const shown = sorted.slice(0, visible)
 
-  const toggleSaved = (id: string) =>
-    setSaved((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]))
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-[#fff6f9] via-[#fdeaf1] to-[#fbdce9] pb-16 pt-6 text-[#3b2a36]">
@@ -180,15 +171,10 @@ function PlaceImage({ src, alt, className = '' }: { src: string; alt: string; cl
               Wander through coffee nooks, storied alleyway kitchens, historic Turkish baths, and
               peaceful mountain overlooks across Nablus.
             </p>
-            <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/85">
-              <span>Bab Al-Saha &amp; Surrounds</span>
-              <span aria-hidden="true">•</span>
-              <span>Curated by Heritage Locals</span>
-            </p>
           </div>
         </section>
 
-        {/* Tabs + sort */}
+        {/* Tabs */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
           <nav aria-label="Categories" className="flex flex-wrap gap-2">
             {TABS.map((t) => {
@@ -211,75 +197,26 @@ function PlaceImage({ src, alt, className = '' }: { src: string; alt: string; cl
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <label className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm text-[#5b2150]">
-              <span className="sr-only">Sort places</span>
-              <span aria-hidden="true">Sort:</span>
-              <select
-                value={sort}
-                onChange={(e) => setSort(e.target.value as Sort)}
-                className={`bg-transparent font-medium focus:outline-none ${ring}`}
-              >
-                <option value="popular">Popular first</option>
-                <option value="rating">Top rated</option>
-                <option value="budget">Budget first</option>
-              </select>
-            </label>
-            {/* TODO: connect to a map view when the team decides to build one */}
-            <button
-              type="button"
-              title="Map view (coming soon)"
-              className={`rounded-full bg-white px-4 py-2 text-sm font-medium text-[#5b2150] hover:bg-[#fdf1f5] ${ring}`}
-            >
-              Map
-            </button>
-          </div>
         </div>
 
         {/* Cards */}
         <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {shown.map((s) => (
             <li key={s.id}>
-              <article className="group relative h-full rounded-3xl bg-white p-4 shadow-sm transition focus-within:ring-2 focus-within:ring-[#6a2c5f] hover:shadow-lg">
+              <article className="h-full rounded-3xl bg-white p-4 shadow-sm">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                   <PlaceImage
                     src={s.image}
                     alt={s.name}
-                    className="h-full w-full transition duration-300 group-hover:scale-105"
+                    className="h-full w-full"
                   />
-                  <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1 text-[11px] font-medium text-white backdrop-blur">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                    {s.badge}
-                  </span>
-                  <button
-                    type="button"
-                    aria-pressed={saved.includes(s.id)}
-                    aria-label={`Save ${s.name}`}
-                    onClick={() => toggleSaved(s.id)}
-                    className={`absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#6a2c5f] shadow transition hover:bg-white ${ring}`}
-                  >
-                    <span aria-hidden="true">{saved.includes(s.id) ? '♥' : '♡'}</span>
-                  </button>
                 </div>
 
                 <div className="pt-4">
-                  <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-[#6b5563]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#3d5a45]" />
-                    {s.category}
-                  </p>
-                  <h2 className="mt-1 font-semibold text-[#5b2150]">
-                    <Link to={`/place/${s.id}`} className="after:absolute after:inset-0 after:rounded-3xl after:content-[''] focus-visible:outline-none">
-                      {s.name}
-                    </Link>
+                  <h2 className="font-semibold text-[#5b2150]">
+                    {s.name}
                   </h2>
-                  <p className="mt-1 truncate text-sm text-[#6b5563]">{s.description}</p>
-                  <div className="mt-4 flex items-center justify-between text-xs text-[#6b5563]">
-                    <span>{s.duration}</span>
-                    <span>
-                      <span aria-hidden="true">{'₪'.repeat(s.priceTier)}</span> {PRICE_LABELS[s.priceTier - 1]}
-                    </span>
-                    <span aria-hidden="true" className="text-base text-[#5b2150]">→</span>
-                  </div>
+                  <p className="mt-1 text-sm leading-relaxed text-[#6b5563]">{s.description}</p>
                 </div>
               </article>
             </li>
@@ -341,4 +278,3 @@ function PlaceImage({ src, alt, className = '' }: { src: string; alt: string; cl
     </main>
   )
 }
-export default Explore;

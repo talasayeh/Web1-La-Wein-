@@ -24,7 +24,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/find-a-place" element={<FindAPlace />} />
         <Route path="/results" element={<Results />} />
-        <Route path="/place/:id" element={<PlaceDetails />} />
+        <Route path="/place" element={<PlaceDetails />} />
         <Route path="/explore" element={<Explore />} />
         <Route path="/cafes" element={<Cafes />} />
         <Route path="/about" element={<About />} />
