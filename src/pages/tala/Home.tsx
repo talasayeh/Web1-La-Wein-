@@ -13,7 +13,7 @@ export default function Home() {
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <Link to="/find-a-place" className="flex items-center gap-2 rounded-full bg-white px-8 py-4 text-lg font-medium text-[#7a4575] shadow-lg hover:bg-[#fff8fb]">
-           Get started
+          Get started
             <svg
                 width="18"
                 height="18"
@@ -26,8 +26,7 @@ export default function Home() {
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
           </Link>
-
-            <Link  to="/explore" className="flex items-center gap-2 rounded-full bg-[#fbe6f0] px-8 py-4 text-lg font-medium text-[#3d2a3a] hover:bg-[#f8d9e8]">
+          <Link  to="/explore" className="flex items-center gap-2 rounded-full bg-[#fbe6f0] px-8 py-4 text-lg font-medium text-[#3d2a3a] hover:bg-[#f8d9e8]">
               <svg
                 width="22"
                 height="22"
@@ -62,7 +61,7 @@ export default function Home() {
         </div>
       </section>
       <div className="relative mx-4 mt-4 overflow-hidden rounded-[40px] md:mx-10">
-<h1>How it works? </h1>
+<h1 className="">How it works? </h1>
 
       </div>
     </div>

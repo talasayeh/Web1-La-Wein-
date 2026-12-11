@@ -13,12 +13,11 @@ import NatureSpots from './pages/hala/NatureSpots'
 import Restaurants from './pages/hala/Restaurants'
 import SavedPlaces from './pages/hala/SavedPlaces'
 
-export default function App() {
+function App() {
   return (
     <BrowserRouter>
       <Navbar />
       <Routes>
-        
         <Route path="/" element={<Home />} />
         <Route path="/find-a-place" element={<FindAPlace />} />
         <Route path="/results" element={<Results />} />
@@ -36,3 +35,4 @@ export default function App() {
     </BrowserRouter>
   )
 }
+export default App;
