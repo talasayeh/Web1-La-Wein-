@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import HowItWorks from "./HowItWorks";
 export default function Home() {
   return (
     <div className=" bg-[#fdf5f8] min-h-screen pb-10">
@@ -26,44 +27,11 @@ export default function Home() {
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
           </Link>
-          <Link  to="/explore" className="flex items-center gap-2 rounded-full bg-[#fbe6f0] px-8 py-4 text-lg font-medium text-[#3d2a3a] hover:bg-[#f8d9e8]">
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M15.5 8.5l-2 5-5 2 2-5z" />
-              </svg>
-              Surprise me
-            </Link>
           </div>
-          <Link
-            to="/explore"
-            className="mt-14 flex w-full max-w-2xl items-center justify-between rounded-full bg-white px-8 py-4 text-left text-[#3d2a3a] shadow-md">
-            <span>Today’s pick in Nablus</span>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round">
-              <path d="M9 6l6 6-6 6" />
-            </svg>
-          </Link>
+          
         </div>
       </section>
-      <div className="relative mx-4 mt-4 overflow-hidden rounded-[40px] md:mx-10">
-<h1 className="">How it works? </h1>
-
-      </div>
+      <HowItWorks />
     </div>
   );
 }
