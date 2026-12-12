@@ -120,7 +120,7 @@ function PlaceImage({ src, alt, className = '' }: PlaceImageProps) {
 
 /* ---------- Page ---------- */
 
-export default function Cafes() {
+ function Cafes() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-[#fff6f9] via-[#fdeaf1] to-[#fbdce9] pb-16 pt-6 text-[#3b2a36]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -178,3 +178,4 @@ export default function Cafes() {
     </main>
   )
 }
+export default Cafes;
