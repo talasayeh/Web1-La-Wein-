@@ -1,10 +1,3 @@
-
-
-const IMAGES = {
-  hero: "/images/nablus-old-city.jpg",
-  heritage: "/images/heritage.jpg",
-};
-
 interface Principle {
   title: string;
   text: string;
@@ -13,11 +6,8 @@ interface Principle {
 interface Step {
   title: string;
   text: string;
-  tag: string;
   icon: string;
 }
-
-
 
 const PRINCIPLES: Principle[] = [
   {
@@ -38,19 +28,16 @@ const STEPS: Step[] = [
   {
     title: "Pick your mood",
     text: "Chill courtyards, social rooftop terraces, romantic gardens, or quiet, focused study nooks drenched in afternoon light.",
-    tag: "12 unique vibe filters",
     icon: "☺",
   },
   {
     title: "Set your time",
     text: "A quick 45-minute Turkish coffee break between errands, an unhurried lazy midday, or a full day across ancient ridges.",
-    tag: "45 min to all-day paths",
     icon: "◷",
   },
   {
     title: "Set your budget",
     text: "Modest street bites, artisan bakery visits, copper-pan knafeh tastings, or celebratory multi-course feasts.",
-    tag: "Transparent price tiers",
     icon: "$",
   },
 ];
@@ -58,14 +45,10 @@ const STEPS: Step[] = [
 const card = "rounded-2xl bg-white shadow-sm";
 const small = "text-xs font-semibold text-[#7b4a68]";
 
-
- function AboutPage() {
+function AboutPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#fdf6f9] to-[#fbe4ef] text-[#3d2a36]">
-   
-
       <main className="mx-auto max-w-6xl space-y-10 px-4 py-8">
-        
         <section className="text-center">
           <h1 className="text-4xl font-bold text-[#5b2347] md:text-5xl">About La Wein?</h1>
           <p className="mx-auto mt-3 max-w-md text-sm">
@@ -74,13 +57,16 @@ const small = "text-xs font-semibold text-[#7b4a68]";
         </section>
 
         <section className="relative overflow-hidden rounded-2xl">
-          <img  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnmEQV_TIlTP2RTY9DJs_FHKoPW8Ns5NhgapqY74Orm5ygK61x2WrLHWZfJ_PMs1mtPVaw9YCXoL0-dEvoUwt2wwq7sIDjE9SM9PSETeGTqOR3EPeBWkYfDKNQuVjsO_HvPwtql_sPNW4uTVE4Wh1oG7DRdcf4zBQHJKQyb8SbQyQ2sogTvjjyqCwh8auzy0XsnKQpstoVNCz4EcQzEayvbLFWRWSWWXLZeO1LBMw" alt="Old City heritage" className="h-56 w-full rounded-xl object-cover" />
-            <span className="rounded-full bg-white/90 px-3 py-1">Bab Al-Saha • Old City Clocktower</span>
-            <span className="rounded-full bg-green-100 px-3 py-1 text-green-800">Living Heritage</span>
-          
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnmEQV_TIlTP2RTY9DJs_FHKoPW8Ns5NhgapqY74Orm5ygK61x2WrLHWZfJ_PMs1mtPVaw9YCXoL0-dEvoUwt2wwq7sIDjE9SM9PSETeGTqOR3EPeBWkYfDKNQuVjsO_HvPwtql_sPNW4uTVE4Wh1oG7DRdcf4zBQHJKQyb8SbQyQ2sogTvjjyqCwh8auzy0XsnKQpstoVNCz4EcQzEayvbLFWRWSWWXLZeO1LBMw"
+            alt="Old City heritage"
+            className="h-56 w-full rounded-xl object-cover"
+          />
+          <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs">
+            Bab Al-Saha • Old City Clocktower
+          </span>
         </section>
 
-       
         <section className={`${card} grid gap-8 p-6 md:grid-cols-[3fr_2fr]`}>
           <div className="space-y-4 text-sm leading-relaxed">
             <p className={small}>Our origin & mission</p>
@@ -126,14 +112,9 @@ const small = "text-xs font-semibold text-[#7b4a68]";
           </div>
         </section>
 
-       
         <section>
-          <div className="mb-4 flex flex-col justify-between gap-2 md:flex-row md:items-end">
-            <div>
-            
-              <h2 className="text-3xl font-bold text-[#5b2347]">How La Wein? Works</h2>
-            </div>
-    
+          <div className="mb-4">
+            <h2 className="text-3xl font-bold text-[#5b2347]">How La Wein? Works</h2>
           </div>
 
           <div className="grid gap-4 md:grid-cols-3">
@@ -147,28 +128,13 @@ const small = "text-xs font-semibold text-[#7b4a68]";
                 </div>
                 <h3 className="mt-3 font-bold">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed">{step.text}</p>
-                <span className="mt-4 inline-block rounded-md bg-green-50 px-2 py-1 text-xs text-green-800">
-                  {step.tag}
-                </span>
               </article>
             ))}
-          </div>
-        </section>
-
-     
-        <section className={`${card} grid gap-6 p-5 md:grid-cols-2`}>
-          <img  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp0maiazEgzFGIWXzbRRAeaqk6xdsknxeFcG4t7k6MxYBwu0s-cCMqLsmRKrRJHB2R0Fxgkz7ZNCGHnTZjZzqFZknI3eelHB8y0W-Njq65_2Pgyguv7g-xhGgourb4Sx4DjScrmLXu2DRUAO6VH-pRoUHPLGwXroVOk1lC9X08pvocJ2QnDgToX4FmhjVrQIjtgsLEonBztMnR1zFey4FEu9hiMWF4IYZhWld6IGE"/>
-          <div>
-            <p className={small}>Community first: Non-Profit Heritage Preservation</p>
-            <h2 className="mt-2 text-2xl font-bold text-[#5b2347]">Old City Preservation Initiative</h2>
-          
-            <p className="mt-3 text-sm leading-relaxed">
-              Supporting generational family workshops and keeping their doors welcoming for
-              generations to come.
-            </p>
           </div>
         </section>
       </main>
     </div>
   );
-}export default AboutPage;
+}
+
+export default AboutPage;
