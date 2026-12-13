@@ -5,21 +5,20 @@ function HowItWorks() {
         How it works
       </h2>
       <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-        <div className="relative overflow-hidden rounded-3xl bg-white p-8">
-          <div className="relative">
-            <p className="text-xs font-semibold tracking-wider">STEP 01</p>
-            <h3 className="mt-3 text-2xl font-medium text-[#5e2a56]">
+    <div className="relative overflow-hidden rounded-3xl bg-white p-8">
+        <div className="relative">
+          <p className="text-xs font-semibold tracking-wider">STEP 01</p>
+          <h3 className="mt-3 text-2xl font-medium text-[#5e2a56]">
               Pick your mood
-            </h3>
+         </h3>
             <p className="mt-3 text-[#3d2a3a]">
             Whether you need a secluded corner for focused work, a loud terrace with sweet tea,
             or a romantic patio beneath stone jasmine
             trellises.
             </p>
-          </div>
         </div>
-
-        <div className="relative overflow-hidden rounded-3xl bg-white p-8">
+    </div>
+      <div className="relative overflow-hidden rounded-3xl bg-white p-8">
           <div className="relative">
             <p className="text-xs font-semibold tracking-wider">STEP 02</p>
             <h3 className="mt-3 text-2xl font-medium text-[#5e2a56]">
@@ -47,5 +46,4 @@ function HowItWorks() {
       </div>
     </section>
   );
-}
-export default HowItWorks;
+}export default HowItWorks;
