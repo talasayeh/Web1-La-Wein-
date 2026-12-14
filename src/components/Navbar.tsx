@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import { signOut } from "firebase/auth";
+import { auth } from "../firebase";
+import useAuth from "../hooks/useAuth";
 const links = [
   { name: "Find a place", to: "/find-a-place" },
   { name: "Explore", to: "/explore" },
@@ -6,6 +9,7 @@ const links = [
   { name: "About", to: "/about" },
 ];
 function Navbar() {
+  const { user } = useAuth();
   return (
     <nav className="flex items-center justify-between bg-white/60 px-6 py-4 md:px-10">
       <Link to="/" className="text-xl font-semibold text-[#5e2a56]">
@@ -27,24 +31,34 @@ function Navbar() {
         >
           Find my place
         </Link>
-        <button
-          aria-label="Profile"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#5e2a56] text-white"
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+        {user ? (
+          <button
+            onClick={() => signOut(auth)}
+            className="rounded-full bg-[#5e2a56] px-5 py-3 text-white hover:bg-[#7a4575]"
           >
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
-          </svg>
-        </button>
+            Logout
+          </button>
+        ) : (
+          <Link
+            to="/login"
+            aria-label="Profile"
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#5e2a56] text-white hover:bg-[#7a4575]"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+            </svg>
+          </Link>
+        )}
       </div>
     </nav>
   );

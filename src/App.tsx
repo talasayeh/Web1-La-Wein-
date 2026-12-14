@@ -13,6 +13,7 @@ import StudyAreas from "./pages/sadeen/StudyAreas";
 import NatureSpots from "./pages/hala/NatureSpots";
 import Restaurants from "./pages/hala/Restaurants";
 import SavedPlaces from "./pages/hala/SavedPlaces";
+import Login from "./pages/tala/Login";
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
         <Route path="/nature-spots" element={<NatureSpots />} />
         <Route path="/restaurants" element={<Restaurants />} />
         <Route path="/saved-places" element={<SavedPlaces />} />
+        <Route path="/login" element={<Login />} />
       </Routes>
       <Footer />
     </BrowserRouter>
