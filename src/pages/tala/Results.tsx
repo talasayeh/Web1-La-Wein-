@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const places = [
   {
-    id: 1,
+    id: "al-basha",
     name: "Al-Basha Courtyard & Café",
     area: "Haret Al-Qaryoun, Old City",
     moods: ["Chill", "Romantic"],
@@ -15,7 +15,7 @@ const places = [
       "https://lh3.googleusercontent.com/aida-public/AB6AXuBrOgM7dy7vhMLfZ7FG1xQTFSFoI3-WC-VGGJmCEzQGcjMYqUua9pa5G8W9B26umQ1A0rl3iLEqo_SALbkH90DBRM6lm3ngRHALbxXbYRe6cKwQ5irShrmtblZcGu4d5gg3oafh0Iak0m3p6SBKWE5041DjEqaKxkAstdnQRDgZz-pzAZYfCFKkpZxmtGMnE5rGZ8fYB9MeCh8uVUgZJRy7eJszMbcApaVwF3GEjZU",
   },
   {
-    id: 2,
+    id: "khan-al-tujjar",
     name: "Bab Al-Saha Walk",
     area: "Old City, Nablus",
     moods: ["Adventurous", "Curious / Culture"],
@@ -26,7 +26,7 @@ const places = [
     image: "/babalsaha.jpg",
   },
   {
-    id: 3,
+    id: "khan-al-wakale",
     name: "Khan al-Tujjar Coffee Corner",
     area: "Old City, Nablus",
     moods: ["Chill", "Social"],
@@ -37,7 +37,7 @@ const places = [
     image: "/khan.jpg",
   },
   {
-    id: 4,
+    id: "qahweh-al-manara",
     name: "Antique Cafe",
     area: "old city",
     moods: ["Social", "Romantic"],
@@ -48,7 +48,7 @@ const places = [
     image: "/antique.jpg",
   },
   {
-    id: 5,
+    id: "mount-gerizim",
     name: "Olive Groves Trail",
     area: "Outskirts of Nablus",
     moods: ["Adventurous", "Focused / Study"],
@@ -59,7 +59,7 @@ const places = [
     image: "nature.jpg",
   },
   {
-    id: 6,
+    id: "khan-al-wakala-library",
     name: "Old City Library",
     area: "Old City, Nablus",
     moods: ["Focused / Study", "Curious / Culture"],
