@@ -5,7 +5,6 @@ const links = [
   { name: "Saved", to: "/saved" },
   { name: "About", to: "/about" },
 ];
-
 function Navbar() {
   return (
     <nav className="flex items-center justify-between bg-white/60 px-6 py-4 md:px-10">
@@ -24,13 +23,15 @@ function Navbar() {
       <div className="flex items-center gap-3">
         <Link
           to="/find-a-place"
-          className="hidden rounded-full bg-[#7a4575] px-6 py-3 text-lg font-medium text-white shadow-lg hover:bg-[#693a65] sm:block">
+          className="hidden rounded-full bg-[#7a4575] px-6 py-3 text-lg font-medium text-white shadow-lg hover:bg-[#693a65] sm:block"
+        >
           Find my place
         </Link>
         <button
           aria-label="Profile"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#5e2a56] text-white">
-        <svg
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#5e2a56] text-white"
+        >
+          <svg
             width="20"
             height="20"
             viewBox="0 0 24 24"
@@ -38,10 +39,11 @@ function Navbar() {
             stroke="currentColor"
             strokeWidth="2"
             strokeLinecap="round"
-            strokeLinejoin="round">
+            strokeLinejoin="round"
+          >
             <circle cx="12" cy="8" r="4" />
             <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
-        </svg>
+          </svg>
         </button>
       </div>
     </nav>

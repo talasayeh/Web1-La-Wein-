@@ -1,11 +1,10 @@
 import flafelImage from "../../assets/flafel.png";
 import heroImage from "../../assets/restaurant-hero.png";
 import knafehImage from "../../assets/knafeh.jpg";
-import mshImage from "../../assets/msh.png";
+//import mshImage from "../../assets/msh.png";
 import shamImage from "../../assets/sham.png";
 import pizzaImage from "../../assets/pizza.png";
 import sirImage from "../../assets/sir.png";
-
 type RestaurantCardProps = {
   image: string;
   name: string;
@@ -52,7 +51,7 @@ export default function Restaurants() {
           description="Enjoy delicious traditional Nabulsi falafel, freshly prepared with authentic local flavors."
         />
         <RestaurantCard
-          image={mshImage}
+          // image={mshImage}
           name="Abu Saleha Al Arabi Restaurant"
           description="Enjoy authentic Arabic cuisine and delicious grilled meats, prepared with traditional flavors."
         />
