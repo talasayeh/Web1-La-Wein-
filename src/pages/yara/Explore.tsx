@@ -5,56 +5,57 @@ interface Spot {
   id: string
   name: string
   description: string
+  duration: string; priceTier: 1 | 2 | 3
   image: string
 }
 
 const SPOTS: Spot[] = [
   {
-    id: 'al-basha',
-    name: 'Al-Basha Courtyard & Café',
+    id: 'al-basha', name: 'Al-Basha Courtyard & Café',
     description: 'Restored 18th-century stone salon around a fountain courtyard with citrus trees.',
+    duration: '2 hrs', priceTier: 2,
     image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAtYZkd-BEygTQZmUZymiG_hbgBr_BtOmeIM4WiJywnpT2oGoNhWINIsvSCA_rh3jxcGBxfopv3Wq4XG_MyU3_vjlS0ygCYtblfQzCDtoEF1xJ1BFCAzBTTK1asH7RjbpYeW_8Y42YHFKA4eYG8Fz-ru6_xXHL0SGlY2l4S0kq8kwlFhIWlwQodCWBrsjOZahGzuyF0dgR2M9n6KnwA422ETQjN1jqclMN14k6j4NA',
   },
   {
-    id: 'al-aqsa-knafeh',
-    name: 'Al-Aqsa Sweets',
+    id: 'al-aqsa-knafeh', name: 'Al-Aqsa Sweets',
     description: 'Legendary golden kunafa pulled fresh from the tray and served piping hot.',
+    duration: '1 hr', priceTier: 1,
     image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCSrMRcHnHGro3hgy8E0PqZ4pmpEQOF7FqZlTsj30tbSnCUq6WXPxE4D-b_qKq4r5kcN9F35z1-eIXxHXXsWGRygaIyMmBMPjdFDdH9b5xOli1_CgWojvtYc8vGOp-FT64DGnkYyoS4eq893S8AQlyaqbzemKvg1_0u8G9Xwg5UWsFo47-r2zqwruFJF5VOvtDlVsqIKz35GqX3ZVUCSDP-RLF2qrFVTGf6O0DUTUA',
   },
   {
-    id: 'hammam-al-shifa',
-    name: 'Hammam Al-Shifa',
+    id: 'hammam-al-shifa', name: 'Hammam Al-Shifa',
     description: 'Timeless thermal bathhouse built in the Ottoman era, still open for visitors.',
+    duration: '2-3 hrs', priceTier: 2,
     image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDGlkF3cjeQSAFqSX-1TD2gytXOMUKEeSSPA9cTJOvXrdAqhVcXpwfiy8VEgCkp07HKAgb9Ur1k066FXIzRb-KLOA2lF2KzIqBs89DNtYj_TkDzMShC3-xZLBzpDfLQH2mgA82ocmZIxb673yJSwXvEVboyRn0ZOv5VMKPG3KZveMYlVELd3PhidPmH4Nzf6Xw_E1HzViM4x0vcsHUSMGyCOoY4fotKt4cFz9GJtWw',
   },
   {
-    id: 'khan-al-tujjar',
-    name: 'Khan Al-Tujjar Walk',
+    id: 'khan-al-tujjar', name: 'Khan Al-Tujjar Walk',
     description: 'Covered Mamluk-era merchant passage lined with spice and soap stalls.',
+    duration: '1.5 hrs', priceTier: 1,
     image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBOkW5FfnX7x1C6nPwgGBdeUd59QbbUIR3Q2umsldS3t0UokoYCCj_bMMMdQ3KQrN9I7OWsuwtuc37-lFqk4HhgExQstvee9UPMDAA4FjerNYcA79m6wHOGXROpRWzLEKLSc_HuoWZFMUKaemWJsDRFR3V2vamWaBLiU7zXHhQw-t_vSQCnfS3Yt0DhK1Ps_yRL5f-V6s-D3g1fe_jeZ16hwj25Ed5_qbSWaXnK0c8',
   },
   {
-    id: 'mount-gerizim',
-    name: 'Mount Gerizim Lookout',
+    id: 'mount-gerizim', name: 'Mount Gerizim Lookout',
     description: 'High mountain breeze overlooking the whole city and the valley below.',
+    duration: '3 hrs', priceTier: 1,
     image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDMEzTA-uB6Y2gzU4x0KpSgaueCsRL0bg-4OMirssk5-NhIMMGtdTCNLguwkSb4m0vocutYhWPMMgLhQwS1VqIJYy_v3W1EtDFk_Qm-6QnhqDmROO4NNBH_xo6ePJRuaD6bKJqqQ78MxRECErHCV_-W5eO7VT_Q_utfy6D_FmYCWfVBuBzypLAVKIOpUy6l1DzDp7qy2GS3I4tUqe3LeQ1vDfORQEEAb7Gi-aDTEXI',
   },
   {
-    id: 'saha-view-terrace',
-    name: 'Bab Al-Saha Terrace',
+    id: 'saha-view-terrace', name: 'Bab Al-Saha Terrace',
     description: 'Elevated tea garden offering direct views of the clock tower at sunset.',
+    duration: '1.5 hrs', priceTier: 2,
     image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCP0ZcG18cRqZysEmpi7MNcVBsCdIbd53xGu0xj2gCDCRRrIYUFDbM_iRYlU0paDTsizLUP5t8u219MDtcrXCBWfQspJHSSdvbqxLnsPd9YGZPL_adJwfmqSNxdyg8ZgXRwE8dCHxOLIjREGOnrvA5mpOQ8HbdPhIqTk5rmAnNepxO6ceVFu14KoepnaXy6Ctuw7B-aBXYGE9kb0xSeXp-IybrxELCV8UFU3KhwiOw',
   },
   {
-    id: 'diwan-al-yasmeen',
-    name: 'Diwan Al-Yasmeen',
+    id: 'diwan-al-yasmeen', name: 'Diwan Al-Yasmeen',
     description: 'Tranquil courtyard draped in fragrant jasmine, known for sage tea.',
+    duration: '2 hrs', priceTier: 2,
     image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBqUxq7JuLGlz8F5yupHOmUgglI6RfmZwltap6SztElemscEHSUoDwTIgkq3IHo4lH_tWWqqVfuaT32I7UeK0cOFdbBytUbNiqVASm0jLBLDDlyoKUQk_LX45eWU-FX6GBSbG4IU9QrOA9h7Aedo49Tq2AeZiWIsXp4TGW0HkiIOgqYmt1Tu1cc7oP0TPlmVh5IqRCBZkdS3K4Cg2BQUl93S4HVrul3fbBO4eMWE2I',
   },
   {
-    id: 'khan-al-wakala-library',
-    name: 'Khan Al-Wakala Library',
+    id: 'khan-al-wakala-library', name: 'Khan Al-Wakala Library',
     description: 'Serene reading chambers inside the old khan, with stone arches and quiet tables.',
+    duration: '2-4 hrs', priceTier: 1,
     image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAaT2giXeRzfdcYLF3aaCQQ0FiKM3lqFgJTDuf283gTCFNZQSsaM-QZnIksJMU8OjvFRVRlON_E7LVr85KT6oKQp7He_ewAwDG9eacLmMgQXPg8EVnJHbFhT3n7L8sKbRTYOxxsRrWd5rNul5c48Y0KzKn61zTLCVTfkK3o_cKa3EHxbJx_K8d9rLYSqc1Mg3rtH9NcJI2oUoitpJOWtewXjhc0oJkItQQuI8BH25A',
   },
 ]
@@ -70,6 +71,7 @@ const TABS = [
   { label: 'Study areas', to: '/study-areas' },
 ]
 
+const PRICE_LABELS = ['Budget-friendly', 'Medium', 'Premium'] as const
 const ring =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6a2c5f]'
 
@@ -132,6 +134,10 @@ function PlaceImage({ src, alt, className = '' }: { src: string; alt: string; cl
                 <div className="pt-4">
                   <h2 className="font-semibold text-[#5b2150]">{s.name}</h2>
                   <p className="mt-1 text-sm leading-relaxed text-[#6b5563]">{s.description}</p>
+                  <div className="mt-4 flex items-center justify-between text-xs text-[#6b5563]">
+                    <span>{s.duration}</span>
+                    <span><span aria-hidden="true">{'₪'.repeat(s.priceTier)}</span> {PRICE_LABELS[s.priceTier - 1]}</span>
+                  </div>
                 </div>
               </article>
             </li>
