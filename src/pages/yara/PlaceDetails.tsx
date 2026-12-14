@@ -70,13 +70,29 @@ function PlaceImage({ src, alt, className = '' }: { src: string; alt: string; cl
   const [failed, setFailed] = useState(false)
 
   if (failed) {
-    return <div role="img" aria-label={alt} className={`flex items-center justify-center bg-gradient-to-br from-[#ead0dc] to-[#c79bb5] text-6xl font-semibold text-white/80 ${className}`}>{alt.charAt(0)}</div>
+    return (
+      <div
+        role="img"
+        aria-label={alt}
+        className={`flex items-center justify-center bg-gradient-to-br from-[#ead0dc] to-[#c79bb5] text-6xl font-semibold text-white/80 ${className}`}
+      >
+        {alt.charAt(0)}
+      </div>
+    )
   }
 
-  return <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} className={`object-cover ${className}`} />
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className={`object-cover ${className}`}
+    />
+  )
 }
 
- function PlaceDetails() {
+function PlaceDetails() {
   const { id } = useParams<{ id: string }>()
   const place = PLACES.find((p) => p.id === id) ?? PLACES[0]
   const similar = PLACES.filter((p) => p.id !== place.id).slice(0, 3)
@@ -86,35 +102,60 @@ function PlaceImage({ src, alt, className = '' }: { src: string; alt: string; cl
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <nav aria-label="Breadcrumb" className="flex justify-start py-4 text-xs text-[#6b5563] md:justify-end">
           <ol className="flex flex-wrap items-center gap-1.5">
-            <li><Link to="/explore" className={`hover:underline ${ring}`}>Old City</Link></li>
+            <li>
+              <Link to="/explore" className={`hover:underline ${ring}`}>
+                Old City
+              </Link>
+            </li>
             <li aria-hidden="true">/</li>
-            <li><Link to="/cafes" className={`hover:underline ${ring}`}>Historic Cafés</Link></li>
+            <li>
+              <Link to="/cafes" className={`hover:underline ${ring}`}>
+                Historic Cafés
+              </Link>
+            </li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page" className="font-medium text-[#5b2150]">{place.name}</li>
+            <li aria-current="page" className="font-medium text-[#5b2150]">
+              {place.name}
+            </li>
           </ol>
         </nav>
         <section className="grid items-center gap-8 rounded-[2rem] bg-white/40 p-6 md:p-10 lg:grid-cols-2">
           <div>
             <h1 className="text-4xl font-bold tracking-tight text-[#5b2150] md:text-5xl">{place.name}</h1>
-            {place.nameAr && <p dir="rtl" lang="ar" className="mt-2 text-sm text-[#8a6a80]">{place.nameAr}</p>}
+            {place.nameAr && (
+              <p dir="rtl" lang="ar" className="mt-2 text-sm text-[#8a6a80]">
+                {place.nameAr}
+              </p>
+            )}
             <p className="mt-5 max-w-xl text-lg leading-relaxed">{place.description}</p>
           </div>
-          <div className="aspect-[4/3] overflow-hidden rounded-3xl shadow-lg"><PlaceImage key={place.id} src={place.image} alt={place.name} className="h-full w-full" /></div>
+          <div className="aspect-[4/3] overflow-hidden rounded-3xl shadow-lg">
+            <PlaceImage key={place.id} src={place.image} alt={place.name} className="h-full w-full" />
+          </div>
         </section>
         <section aria-labelledby="similar" className="mt-14">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 id="similar" className="text-2xl font-semibold text-[#5b2150]">Similar places you might like</h2>
-            <Link to="/explore" className={`text-sm font-medium text-[#5b2150] hover:underline ${ring}`}>View all Old City spots →</Link>
+            <h2 id="similar" className="text-2xl font-semibold text-[#5b2150]">
+              Similar places you might like
+            </h2>
+            <Link to="/explore" className={`text-sm font-medium text-[#5b2150] hover:underline ${ring}`}>
+              View all Old City spots →
+            </Link>
           </div>
           <ul className="mt-6 grid gap-6 md:grid-cols-3">
             {similar.map((p) => (
               <li key={p.id}>
                 <article className="h-full rounded-3xl bg-white p-3 shadow-sm">
-                  <div className="aspect-[4/3] overflow-hidden rounded-2xl"><PlaceImage src={p.image} alt={p.name} className="h-full w-full" /></div>
+                  <div className="aspect-[4/3] overflow-hidden rounded-2xl">
+                    <PlaceImage src={p.image} alt={p.name} className="h-full w-full" />
+                  </div>
                   <div className="px-2 pb-2 pt-4">
                     <h3 className="font-semibold text-[#5b2150]">{p.name}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-[#6b5563]">{p.description}</p>
-                    <div className="mt-3 flex items-center justify-between text-xs text-[#6b5563]"><span>{p.hours}</span><span>{p.price}</span></div>
+                    <div className="mt-3 flex items-center justify-between text-xs text-[#6b5563]">
+                      <span>{p.hours}</span>
+                      <span>{p.price}</span>
+                    </div>
                   </div>
                 </article>
               </li>
