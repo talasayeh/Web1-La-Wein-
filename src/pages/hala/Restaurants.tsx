@@ -1,5 +1,5 @@
 
-import flafelImage from "../../assets/flafel.png";
+
 import heroImage from "../../assets/restaurant-hero.png";
 import knafehImage from "../../assets/knafeh.jpg";
 import mshImage from "../../assets/msh.png";
@@ -42,10 +42,7 @@ export default function Restaurants() {
   image={knafehImage}
    name="Al-Aqsa Sweets"
   description= " World-renowned for sizzling round-pan Knafeh Nabulsiyeh Khishneh served directly from the oven." />
-  <RestaurantCard
-  image={flafelImage}
-  name="Al-Kookh Falafel"
-  description="Enjoy delicious traditional Nabulsi falafel, freshly prepared with authentic local flavors."/>
+
   <RestaurantCard
   image={mshImage}
   name="Abu Saleha Al Arabi Restaurant"
