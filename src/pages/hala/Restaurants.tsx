@@ -30,13 +30,18 @@ export default function Restaurants() {
   return (
  <main className="bg-[#fff0f6] min-h-screen p-6">
   <section
-  className="h-[240px] rounded-[30px] bg-[#5e2a56] p-8 text-white bg-cover bg-center"
-   style={{ backgroundImage: `url(${heroImage})` }}
-      >
-  <h1 className="text-4xl font-bold">  Restaurants</h1>
-   <p className="mt-2 text-sm"> From knafeh to family dinners, find where to eat. Authentic Nabulsi craftsmanship, sizzling grills,and centuries-old recipes passed down generations. </p>
+className="relative h-[300px] overflow-hidden rounded-[35px] bg-cover bg-center flex items-center px-10 md:px-14 shadow-lg"  style={{ backgroundImage: `url(${heroImage})` }}>
+<div className="absolute inset-0 bg-gradient-to-r from-[#5e2a56]/90 via-[#5e2a56]/60 to-transparent"></div>
+  <div className="relative z-10 max-w-2xl text-white">
+ <p className="text-sm uppercase tracking-[4px] text-[#f5dce9] font-semibold mb-4"> Discover Nablus </p>
 
- </section>
+ <h1 className="text-4xl md:text-6xl font-bold tracking-wide"> Restaurants
+ </h1>
+
+    <p className="mt-5 text-sm md:text-base leading-7 text-gray-100 max-w-xl"> From knafeh to family dinners, find where to eat. Authentic Nabulsi craftsmanship, sizzling grills,and centuries-old recipes passed down generations. </p>
+</div>
+</section>
+
   <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
   <RestaurantCard 
   image={knafehImage}
