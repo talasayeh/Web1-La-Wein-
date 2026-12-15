@@ -54,14 +54,16 @@ export default function FindAPlace() {
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
             {moods.map((m) => (
-            <button  key={m}
-             onClick={() => setMood(m)}
-            className={`rounded-full px-6 py-3 text-base font-medium transition ${
-            mood === m ? selectedStyle : normalStyle
-             }`}>
-           {m}
-            </button>
-))}
+              <button
+                key={m}
+                onClick={() => setMood(m)}
+                className={`rounded-full px-6 py-3 text-base font-medium transition ${
+                  mood === m ? selectedStyle : normalStyle
+                }`}
+              >
+                {m}
+              </button>
+            ))}
           </div>
         </div>
 
@@ -117,7 +119,7 @@ export default function FindAPlace() {
 
         <div className="mt-4 flex justify-center">
           <Link
-            to="/results"
+            to={`/results?mood=${encodeURIComponent(mood || "Any")}&time=${encodeURIComponent(time || "Any")}&budget=${encodeURIComponent(budget || "Any")}`}
             className="rounded-full bg-[#7a4575] px-10 py-4 text-lg font-medium text-white shadow-lg hover:bg-[#693a65]"
           >
             Find my place →
