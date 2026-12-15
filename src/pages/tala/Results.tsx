@@ -70,7 +70,6 @@ const places = [
     image: "/library.jpg",
   },
 ];
-
 function Results() {
   const [searchParams] = useSearchParams();
   const mood = searchParams.get("mood") || "Any";
@@ -141,9 +140,7 @@ function Results() {
                   </span>
                 </div>
 
-                <p className="mt-4 flex-1 text-[#3d2a3a]">{place.text}</p>
-
-                <div className="mt-6">
+                <div className="mt-auto pt-6">
                   <Link
                     to={`/place/${place.id}`}
                     className="block rounded-full bg-[#7a4575] px-5 py-3 text-center font-medium text-white hover:bg-[#693a65]"
