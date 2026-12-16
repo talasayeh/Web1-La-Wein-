@@ -11,7 +11,7 @@ const links = [
 function Navbar() {
   const { user } = useAuth();
   return (
-    <nav className="flex items-center justify-between bg-white/60 px-6 py-4 md:px-10">
+    <nav className="sticky top-0 z-50 flex items-center justify-between bg-white/70 px-6 py-4 backdrop-blur md:px-10">
       <Link to="/" className="text-xl font-semibold text-[#5e2a56]">
         La Wein?
       </Link>
