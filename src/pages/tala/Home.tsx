@@ -1,9 +1,6 @@
 import { Link, Navigate } from "react-router-dom";
 import HowItWorks from "./HowItWorks";
 function Home() {
-  if (!localStorage.getItem("token")) {
-    return <Navigate to="/login" replace />;
-  }
   return (
     <div className=" bg-[#fdf5f8] min-h-screen pb-10">
       <section className="relative mx-4 mt-4 overflow-hidden rounded-[40px] bg-[url('/oldcity.png')] bg-cover bg-center md:mx-10">
