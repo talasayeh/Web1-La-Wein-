@@ -20,7 +20,7 @@ const budgets = [
 const selectedStyle = "bg-[#7a4575] text-white shadow-md";
 const normalStyle = "bg-[#fbeef4] text-[#5b4a58] hover:bg-[#f8e0ec]";
 
-export default function FindAPlace() {
+function FindAPlace() {
   const [mood, setMood] = useState("");
   const [time, setTime] = useState("");
   const [budget, setBudget] = useState("");
@@ -29,7 +29,7 @@ export default function FindAPlace() {
     <div className="min-h-screen bg-[#fdf5f8] pb-16">
       <section
         className="relative mx-4 mt-4 overflow-hidden rounded-[40px] bg-cover bg-center md:mx-10"
-        style={{ backgroundImage: `url("oldcity2.png")` }}
+        style={{ backgroundImage: `url("/oldcity1.png")` }}
       >
         <div className="absolute inset-0"></div>
         <div className="relative px-6 py-12 text-center">
@@ -129,3 +129,4 @@ export default function FindAPlace() {
     </div>
   );
 }
+export default FindAPlace;
