@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 function Footer() {
   const links = [
     { id: 1, label: "Home", path: "/", isActive: true },
@@ -19,15 +20,15 @@ function Footer() {
         </div>
         <nav className="flex flex-wrap gap-x-7 gap-y-2 text-lg">
           {links.map((link) => (
-            <a
+            <Link
               key={link.id}
-              href={link.path}
+              to={link.path}
               className={
                 link.isActive ? "text-[#7b4b73]" : "hover:text-[#6b2d5c]"
               }
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
       </div>
